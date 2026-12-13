@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none">
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#1b4332" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#0f2819" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="edgeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#52b788" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#2d6a4f" stop-opacity="0.2"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Ambient Glow -->
+  <circle cx="400" cy="300" r="280" fill="url(#bgGlow)"/>
+
+  <!-- Blueprint Coordinate Grid Lines -->
+  <circle cx="400" cy="300" r="220" stroke="#2d6a4f" stroke-width="1" stroke-dasharray="4 6" stroke-opacity="0.35"/>
+  <circle cx="400" cy="300" r="150" stroke="#52b788" stroke-width="1" stroke-dasharray="2 4" stroke-opacity="0.45"/>
+  <circle cx="400" cy="300" r="80" stroke="#74c69d" stroke-width="1.5" stroke-opacity="0.5"/>
+
+  <!-- Axis Lines -->
+  <line x1="400" y1="50" x2="400" y2="550" stroke="#2d6a4f" stroke-width="1" stroke-dasharray="2 8" stroke-opacity="0.25"/>
+  <line x1="150" y1="300" x2="650" y2="300" stroke="#2d6a4f" stroke-width="1" stroke-dasharray="2 8" stroke-opacity="0.25"/>
+
+  <!-- Triad Triangle Connecting the 3 Pillars -->
+  <!-- Top Node: Students (400, 110) -->
+  <!-- Bottom-Left Node: Colleges (230, 420) -->
+  <!-- Bottom-Right Node: Companies (570, 420) -->
+  <polygon points="400,110 230,420 570,420" stroke="url(#edgeGrad)" stroke-width="2.5" fill="none"/>
+
+  <!-- Connection Rays to Center Core -->
+  <line x1="400" y1="110" x2="400" y2="300" stroke="#52b788" stroke-width="2" stroke-opacity="0.6"/>
+  <line x1="230" y1="420" x2="400" y2="300" stroke="#52b788" stroke-width="2" stroke-opacity="0.6"/>
+  <line x1="570" y1="420" x2="400" y2="300" stroke="#52b788" stroke-width="2" stroke-opacity="0.6"/>
+
+  <!-- Center Core: Edunova Nexus -->
+  <circle cx="400" cy="300" r="42" fill="#0f2819" stroke="#52b788" stroke-width="2.5"/>
+  <circle cx="400" cy="300" r="34" fill="#1b4332" stroke="#74c69d" stroke-width="1" stroke-dasharray="3 3"/>
+  <text x="400" y="296" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-weight="700" font-size="11" fill="#fbfbf9" letter-spacing="1.5">EDUNOVA</text>
+  <text x="400" y="312" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-weight="500" font-size="8.5" fill="#74c69d" letter-spacing="1">NEXUS</text>
+
+  <!-- Node 1: Students -->
+  <g transform="translate(400, 110)">
+    <circle cx="0" cy="0" r="48" fill="#0f2819" stroke="#74c69d" stroke-width="2"/>
+    <circle cx="0" cy="0" r="40" fill="#153b26" stroke="#52b788" stroke-width="1"/>
+    <circle cx="0" cy="-14" r="3" fill="#52b788"/>
+    <text x="0" y="2" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-weight="700" font-size="12" fill="#ffffff" letter-spacing="0.5">STUDENTS</text>
+    <text x="0" y="16" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-weight="400" font-size="8.5" fill="#a3b899">Skills &amp; Portfolios</text>
+  </g>
+
+  <!-- Node 2: Colleges -->
+  <g transform="translate(230, 420)">
+    <circle cx="0" cy="0" r="48" fill="#0f2819" stroke="#74c69d" stroke-width="2"/>
+    <circle cx="0" cy="0" r="40" fill="#153b26" stroke="#52b788" stroke-width="1"/>
+    <circle cx="0" cy="-14" r="3" fill="#52b788"/>
+    <text x="0" y="2" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-weight="700" font-size="12" fill="#ffffff" letter-spacing="0.5">COLLEGES</text>
+    <text x="0" y="16" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-weight="400" font-size="8.5" fill="#a3b899">Academics &amp; Placements</text>
+  </g>
+
+  <!-- Node 3: Companies -->
+  <g transform="translate(570, 420)">
+    <circle cx="0" cy="0" r="48" fill="#0f2819" stroke="#74c69d" stroke-width="2"/>
+    <circle cx="0" cy="0" r="40" fill="#153b26" stroke="#52b788" stroke-width="1"/>
+    <circle cx="0" cy="-14" r="3" fill="#52b788"/>
+    <text x="0" y="2" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-weight="700" font-size="12" fill="#ffffff" letter-spacing="0.5">COMPANIES</text>
+    <text x="0" y="16" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-weight="400" font-size="8.5" fill="#a3b899">Talent &amp; Discovery</text>
+  </g>
+
+  <!-- Peripheral Telemetry Badges -->
+  <g transform="translate(140, 210)">
+    <rect x="0" y="0" width="130" height="34" rx="4" fill="#0c2014" stroke="#2d6a4f" stroke-width="1"/>
+    <text x="14" y="21" font-family="'JetBrains Mono', monospace" font-size="9" fill="#74c69d">SYNC: VERIFIED [99.4%]</text>
+  </g>
+  <g transform="translate(530, 210)">
+    <rect x="0" y="0" width="130" height="34" rx="4" fill="#0c2014" stroke="#2d6a4f" stroke-width="1"/>
+    <text x="14" y="21" font-family="'JetBrains Mono', monospace" font-size="9" fill="#74c69d">INSTITUTIONS: 480+</text>
+  </g>
+  <g transform="translate(335, 520)">
+    <rect x="0" y="0" width="130" height="34" rx="4" fill="#0c2014" stroke="#2d6a4f" stroke-width="1"/>
+    <text x="14" y="21" font-family="'JetBrains Mono', monospace" font-size="9" fill="#74c69d">PIPELINES: ACTIVE</text>
+  </g>
+</svg>

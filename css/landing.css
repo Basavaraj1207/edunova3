@@ -1,0 +1,1353 @@
+/* ==========================================================================
+   EDUNOVA — Landing Page Styles
+   Hero, About Synthesis, Three Pillars, Features, How It Works, Final CTA
+   ========================================================================== */
+
+/* ==========================================================================
+   1. HERO SECTION
+   ========================================================================== */
+
+.hero-section {
+  position: relative;
+  min-height: calc(100vh - var(--nav-height));
+  padding-top: calc(var(--nav-height) + 50px);
+  padding-bottom: 90px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: radial-gradient(
+    circle at 75% 25%,
+    rgba(220, 242, 228, 0.45) 0%,
+    rgba(250, 249, 245, 0) 65%
+  ), var(--canvas-bg);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  align-items: center;
+  gap: 60px;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.8rem, 5vw, 4.3rem);
+  line-height: 1.1;
+  color: var(--forest-950);
+  margin-bottom: 24px;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+}
+
+.hero-title em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--emerald-600);
+}
+
+.hero-subtitle {
+  font-size: 1.2rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+  margin-bottom: 38px;
+  max-width: 540px;
+  font-weight: 400;
+}
+
+.hero-cta-group {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 50px;
+  flex-wrap: wrap;
+}
+
+/* Trust Metrics Strip below hero */
+.hero-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  padding-top: 32px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.metric-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.metric-value {
+  font-family: var(--font-sans);
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--forest-900);
+  line-height: 1;
+  margin-bottom: 6px;
+  letter-spacing: -0.02em;
+}
+
+.metric-label {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Hero Ecosystem 3D Visual Composition */
+.hero-visual-wrapper {
+  position: relative;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  perspective: 1400px;
+}
+
+.nexus-3d-stage {
+  position: relative;
+  width: 100%;
+  max-width: 530px;
+  aspect-ratio: 1 / 1;
+  background: radial-gradient(circle at 50% 40%, #0d281a 0%, #06170e 70%, #030b07 100%);
+  border-radius: 28px;
+  border: 1.5px solid rgba(82, 183, 136, 0.28);
+  box-shadow: 0 40px 80px -20px rgba(2, 10, 6, 0.75),
+              0 20px 40px -10px rgba(2, 10, 6, 0.5),
+              inset 0 1px 0 rgba(255, 255, 255, 0.2),
+              inset 0 -2px 0 rgba(0, 0, 0, 0.6);
+  padding: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.nexus-3d-stage:hover {
+  border-color: rgba(110, 231, 183, 0.4);
+  box-shadow: 0 50px 100px -22px rgba(2, 10, 6, 0.85),
+              0 28px 56px -12px rgba(2, 10, 6, 0.6),
+              0 0 50px rgba(52, 211, 153, 0.2),
+              inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+/* Layer 1: 3D Depth Floor & Nebula Glow */
+.nexus-3d-depth-floor {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-image:
+    linear-gradient(to right, rgba(52, 211, 153, 0.09) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(52, 211, 153, 0.09) 1px, transparent 1px);
+  background-size: 26px 26px;
+  mask-image: radial-gradient(circle at center, black 45%, transparent 82%);
+  -webkit-mask-image: radial-gradient(circle at center, black 45%, transparent 82%);
+  transform: translateZ(0);
+  pointer-events: none;
+}
+
+.nexus-3d-ambient-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%) translateZ(10px);
+  background: radial-gradient(circle, rgba(52, 211, 153, 0.24) 0%, rgba(16, 185, 129, 0.08) 50%, transparent 70%);
+  filter: blur(14px);
+  pointer-events: none;
+  animation: hologramPulse 4s ease-in-out infinite;
+}
+
+/* Layer 2: True 3D Gyroscopic Orbital Rings */
+.nexus-gyro-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border-radius: 50%;
+  pointer-events: none;
+  transform-style: preserve-3d;
+}
+
+.nexus-gyro-ring.ring-outer {
+  width: 440px;
+  height: 440px;
+  border: 1.5px dashed rgba(110, 231, 183, 0.28);
+  animation: gyroSpinOuter 26s linear infinite;
+  box-shadow: 0 0 24px rgba(16, 185, 129, 0.12);
+}
+
+.nexus-gyro-ring.ring-inner {
+  width: 290px;
+  height: 290px;
+  border: 1px solid rgba(52, 211, 153, 0.32);
+  animation: gyroSpinInner 20s linear infinite;
+}
+
+.nexus-gyro-ring.ring-equatorial {
+  width: 360px;
+  height: 360px;
+  border: 1px dotted rgba(167, 243, 208, 0.18);
+  transform: translate(-50%, -50%) rotateX(75deg);
+}
+
+.gyro-satellite {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #34d399;
+  box-shadow: 0 0 12px #34d399, 0 0 22px #10b981;
+}
+
+.gyro-satellite.sat-1 {
+  top: -5px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.gyro-satellite.sat-2 {
+  bottom: -5px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* Layer 3: Dynamic Telemetry Vector Web */
+.nexus-svg-connectors {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+  transform: translateZ(28px);
+  filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.4));
+}
+
+/* Layer 4: Central Holographic Core (EDUNOVA CORE NEXUS) */
+.nexus-core-3d {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) translateZ(48px);
+  z-index: 5;
+  pointer-events: none;
+  transform-style: preserve-3d;
+}
+
+.core-shield {
+  background: rgba(7, 25, 16, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1.8px solid rgba(52, 211, 153, 0.55);
+  border-radius: 20px;
+  padding: 14px 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.6),
+              0 0 35px rgba(52, 211, 153, 0.35),
+              inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.core-emblem-inner {
+  width: 30px;
+  height: 30px;
+  color: #34d399;
+  margin-bottom: 5px;
+  filter: drop-shadow(0 0 8px rgba(52, 211, 153, 0.7));
+}
+
+.core-title {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: 0.14em;
+  line-height: 1;
+}
+
+.core-sub {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  color: #6ee7b7;
+  letter-spacing: 0.1em;
+  margin-top: 5px;
+  font-weight: 600;
+}
+
+.core-aura-pulse {
+  position: absolute;
+  inset: -14px;
+  border-radius: 26px;
+  border: 1.5px solid rgba(52, 211, 153, 0.35);
+  animation: coreAuraGlow 3s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Layer 5: The Three Floating 3D Stakeholder Badges */
+.nexus-node-card {
+  position: absolute;
+  z-index: 10;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 18px;
+  border-radius: 16px;
+  background: rgba(8, 28, 18, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1.5px solid rgba(52, 211, 153, 0.35);
+  box-shadow: 0 18px 36px -6px rgba(0, 0, 0, 0.6),
+              0 0 20px rgba(16, 185, 129, 0.15),
+              inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.25s ease,
+              border-color 0.25s ease;
+  transform-style: preserve-3d;
+  user-select: none;
+}
+
+.node-students {
+  top: 36px;
+  left: 50%;
+  transform: translateX(-50%) translateZ(72px);
+}
+
+.node-colleges {
+  bottom: 96px;
+  left: 20px;
+  transform: translateZ(72px);
+}
+
+.node-companies {
+  bottom: 96px;
+  right: 20px;
+  transform: translateZ(72px);
+}
+
+.node-students:hover,
+.node-students.nexus-node-active {
+  transform: translateX(-50%) translateZ(110px) scale(1.06);
+  border-color: rgba(110, 231, 183, 0.85);
+  box-shadow: 0 28px 48px -8px rgba(0, 0, 0, 0.75),
+              0 0 40px rgba(52, 211, 153, 0.45),
+              inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+.node-colleges:hover,
+.node-colleges.nexus-node-active {
+  transform: translateZ(110px) scale(1.06);
+  border-color: rgba(110, 231, 183, 0.85);
+  box-shadow: 0 28px 48px -8px rgba(0, 0, 0, 0.75),
+              0 0 40px rgba(52, 211, 153, 0.45),
+              inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+.node-companies:hover,
+.node-companies.nexus-node-active {
+  transform: translateZ(110px) scale(1.06);
+  border-color: rgba(110, 231, 183, 0.85);
+  box-shadow: 0 28px 48px -8px rgba(0, 0, 0, 0.75),
+              0 0 40px rgba(52, 211, 153, 0.45),
+              inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+.node-icon-box {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: rgba(52, 211, 153, 0.14);
+  color: #34d399;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 1px solid rgba(52, 211, 153, 0.3);
+}
+
+.node-icon-box svg {
+  width: 20px;
+  height: 20px;
+}
+
+.node-badge-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.node-name {
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: 0.08em;
+  line-height: 1;
+}
+
+.node-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: #34d399;
+  box-shadow: 0 0 8px #34d399;
+}
+
+.node-metric {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: #a7f3d0;
+  margin-top: 4px;
+  display: block;
+}
+
+/* Layer 6: Interactive Telemetry HUD on bottom of Stage */
+.nexus-telemetry-chip {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  right: 20px;
+  background: rgba(6, 20, 13, 0.94);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1.5px solid rgba(52, 211, 153, 0.3);
+  border-radius: var(--radius-sm);
+  padding: 12px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 15;
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.55),
+              inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  transform: translateZ(92px);
+}
+
+.telemetry-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--emerald-200);
+}
+
+.telemetry-pulse {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--emerald-300);
+  animation: pulseGlow 2s infinite;
+}
+
+.telemetry-reading {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-inv-subtle);
+}
+
+/* ==========================================================================
+   2. ABOUT EDUNOVA — ECOSYSTEM SYNTHESIS
+   ========================================================================== */
+
+.about-intro-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 60px;
+  margin-bottom: 70px;
+  align-items: start;
+}
+
+.about-statement {
+  font-family: var(--font-serif);
+  font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+  line-height: 1.25;
+  color: var(--forest-950);
+  position: relative;
+  padding-left: 24px;
+  border-left: 3px solid var(--emerald-500);
+}
+
+.about-statement em {
+  color: var(--emerald-600);
+  font-style: italic;
+}
+
+.about-narrative {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.about-narrative p {
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+/* The 6 Interconnected Dimensions Matrix */
+.dimensions-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.dimension-card {
+  background-color: var(--canvas-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 32px 28px;
+  position: relative;
+  overflow: visible;
+  transform-style: preserve-3d;
+  box-shadow: var(--shadow-3d-card), var(--border-bevel);
+}
+
+.dimension-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  border-top-left-radius: inherit;
+  border-top-right-radius: inherit;
+  background: transparent;
+  transition: background-color var(--transition-base);
+}
+
+.dimension-card:hover {
+  border-color: var(--emerald-400);
+  box-shadow: var(--shadow-3d-hover), var(--border-bevel);
+}
+
+.dimension-card:hover::before {
+  background-color: var(--emerald-500);
+}
+
+.dimension-index {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--emerald-600);
+  margin-bottom: 16px;
+  display: block;
+  transform: translateZ(14px);
+}
+
+.dimension-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-sm);
+  background-color: var(--emerald-50);
+  border: 1px solid var(--emerald-100);
+  color: var(--emerald-600);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 22px;
+  transform: translateZ(26px);
+  box-shadow: 0 4px 12px rgba(45, 138, 91, 0.16);
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s ease;
+}
+
+.dimension-card:hover .dimension-icon {
+  transform: translateZ(38px) scale(1.08);
+  box-shadow: 0 8px 20px rgba(45, 138, 91, 0.28);
+}
+
+.dimension-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.dimension-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--forest-900);
+  margin-bottom: 10px;
+  transform: translateZ(18px);
+}
+}
+
+.dimension-desc {
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* ==========================================================================
+   3. THE THREE PILLARS (DISTINCTIVE VISUAL SHOWCASES)
+   ========================================================================== */
+
+.pillars-tabs-nav {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 50px;
+  flex-wrap: wrap;
+}
+
+.pillar-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 26px;
+  border-radius: var(--radius-pill);
+  font-size: 0.95rem;
+  font-weight: 600;
+  background-color: var(--canvas-surface);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  transition: all var(--transition-fast);
+}
+
+.pillar-tab-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.pillar-tab-btn:hover {
+  border-color: var(--emerald-500);
+  color: var(--forest-900);
+}
+
+.pillar-tab-btn.active {
+  background-color: var(--forest-900);
+  border-color: var(--forest-900);
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(15, 44, 29, 0.15);
+}
+
+.pillar-showcase {
+  display: none;
+  animation: fadeIn 0.5s ease;
+}
+
+.pillar-showcase.active {
+  display: block;
+}
+
+.pillar-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 56px;
+  align-items: center;
+  background-color: var(--canvas-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 50px;
+  box-shadow: var(--shadow-3d-card), var(--border-bevel);
+  transform-style: preserve-3d;
+}
+
+.pillar-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 18px;
+}
+
+.pillar-tag-student {
+  background-color: #eaf5ee;
+  color: #17633d;
+}
+
+.pillar-tag-college {
+  background-color: #eef3fa;
+  color: #1d4d82;
+}
+
+.pillar-tag-company {
+  background-color: #faf2ea;
+  color: #8c4c1a;
+}
+
+.pillar-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 3.5vw, 2.7rem);
+  color: var(--forest-950);
+  line-height: 1.15;
+  margin-bottom: 20px;
+}
+
+.pillar-lead {
+  font-size: 1.08rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  margin-bottom: 30px;
+}
+
+.pillar-features-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 34px;
+}
+
+.pillar-feature-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.pillar-feature-icon {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background-color: var(--emerald-100);
+  color: var(--emerald-600);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.pillar-feature-icon svg {
+  width: 14px;
+  height: 14px;
+}
+
+.pillar-feature-text strong {
+  display: block;
+  font-size: 0.96rem;
+  color: var(--forest-900);
+  font-weight: 700;
+}
+
+.pillar-feature-text span {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+/* Pillar Visual Demonstration Panels (Structured 3D Compositions) */
+.pillar-demo-panel {
+  background: linear-gradient(145deg, #ffffff 0%, var(--canvas-subtle) 100%);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 32px;
+  box-shadow: 0 16px 36px -8px rgba(15, 44, 29, 0.08),
+              inset 0 1px 0 rgba(255, 255, 255, 0.9),
+              inset 0 -1px 0 rgba(0, 0, 0, 0.04);
+  position: relative;
+  overflow: hidden;
+  transform-style: preserve-3d;
+}
+
+.demo-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.demo-panel-title {
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.demo-panel-badge {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  padding: 3px 8px;
+  border-radius: var(--radius-xs);
+  background-color: #ffffff;
+  border: 1px solid var(--border-subtle);
+  color: var(--emerald-600);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+}
+
+/* Student Pillar Visual: Skill & Trajectory Ledger */
+.student-skill-ledger {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transform-style: preserve-3d;
+}
+
+.ledger-row {
+  background-color: #ffffff;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 15px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.24s ease,
+              border-color 0.24s ease;
+  box-shadow: 0 4px 12px rgba(15, 44, 29, 0.04), var(--border-bevel);
+  transform-style: preserve-3d;
+}
+
+.ledger-row:hover {
+  transform: translateY(-4px) translateZ(12px) scale(1.01);
+  border-color: var(--emerald-400);
+  box-shadow: 0 12px 24px -4px rgba(15, 44, 29, 0.12), var(--border-bevel);
+}
+
+.ledger-info h4 {
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--forest-900);
+  margin-bottom: 4px;
+}
+
+.ledger-info p {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.ledger-progress {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.progress-bar-wrap {
+  width: 90px;
+  height: 6px;
+  background-color: var(--canvas-subtle);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+  box-shadow: inset 0 1px 2px rgba(0,0,0,0.08);
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background-color: var(--emerald-500);
+  border-radius: var(--radius-pill);
+}
+
+.progress-pct {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--forest-900);
+  min-width: 38px;
+  text-align: right;
+}
+
+/* College Pillar Visual: Curriculum & Placement Nexus */
+.college-nexus-board {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  transform-style: preserve-3d;
+}
+
+.board-card {
+  background-color: #ffffff;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 18px;
+  box-shadow: 0 6px 16px rgba(15, 44, 29, 0.04), var(--border-bevel);
+  transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.24s ease, border-color 0.24s ease;
+  transform-style: preserve-3d;
+}
+
+.board-card:hover {
+  transform: translateY(-4px) translateZ(10px);
+  box-shadow: 0 14px 28px -6px rgba(15, 44, 29, 0.1), var(--border-bevel);
+  border-color: var(--emerald-300);
+}
+
+.board-card-full {
+  grid-column: span 2;
+}
+
+.board-metric {
+  font-family: var(--font-mono);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--forest-900);
+  margin-bottom: 4px;
+}
+
+.board-label {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.board-tags {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+
+.board-tag {
+  font-size: 0.72rem;
+  padding: 2px 8px;
+  border-radius: var(--radius-xs);
+  background-color: var(--canvas-subtle);
+  color: var(--forest-800);
+  box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+}
+
+/* Company Pillar Visual: Talent Discovery Lattice */
+.company-talent-lattice {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transform-style: preserve-3d;
+}
+
+.lattice-item {
+  background-color: #ffffff;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 4px 12px rgba(15, 44, 29, 0.04), var(--border-bevel);
+  transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.24s ease, border-color 0.24s ease;
+  transform-style: preserve-3d;
+}
+
+.lattice-item:hover {
+  transform: translateY(-3px) translateZ(10px);
+  border-color: var(--emerald-400);
+  box-shadow: 0 12px 24px -4px rgba(15, 44, 29, 0.1), var(--border-bevel);
+}
+
+.lattice-role {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--forest-900);
+}
+
+.lattice-meta {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.lattice-match {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  background-color: var(--emerald-50);
+  border: 1px solid var(--emerald-100);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--emerald-600);
+  box-shadow: 0 2px 4px rgba(45,138,91,0.12);
+}
+
+/* ==========================================================================
+   4. FEATURES SECTION (BENTO GRID 3D ARCHITECTURE)
+   ========================================================================== */
+
+.features-bento {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  perspective: 1200px;
+}
+
+.feature-bento-card {
+  background: linear-gradient(160deg, #ffffff 0%, #faf8f2 100%);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 34px 28px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: visible;
+  transform-style: preserve-3d;
+  box-shadow: var(--shadow-3d-card), var(--border-bevel);
+}
+
+.feature-bento-card:hover {
+  border-color: var(--emerald-400);
+  box-shadow: var(--shadow-3d-hover), var(--border-bevel);
+}
+
+.feature-bento-card.card-featured {
+  grid-column: span 2;
+  background: linear-gradient(135deg, #ffffff 0%, var(--canvas-subtle) 100%);
+  border-color: var(--border-medium);
+}
+
+.feature-icon-wrapper {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-sm);
+  background-color: var(--emerald-50);
+  border: 1px solid var(--emerald-100);
+  color: var(--emerald-600);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 22px;
+  transform: translateZ(28px);
+  box-shadow: 0 6px 16px rgba(45, 138, 91, 0.18);
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s ease;
+}
+
+.feature-bento-card:hover .feature-icon-wrapper {
+  transform: translateZ(40px) scale(1.1);
+  box-shadow: 0 10px 24px rgba(45, 138, 91, 0.3);
+}
+
+.feature-icon-wrapper svg {
+  width: 22px;
+  height: 22px;
+}
+
+.feature-title {
+  font-size: 1.22rem;
+  font-weight: 700;
+  color: var(--forest-900);
+  margin-bottom: 12px;
+  letter-spacing: -0.01em;
+  transform: translateZ(18px);
+}
+
+.feature-body {
+  font-size: 0.94rem;
+  color: var(--text-secondary);
+  line-height: 1.65;
+  margin-bottom: 20px;
+  flex-grow: 1;
+  transform: translateZ(12px);
+}
+
+.feature-tags-strip {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  transform: translateZ(16px);
+}
+
+.feature-mini-tag {
+  font-size: 0.72rem;
+  padding: 3px 8px;
+  border-radius: var(--radius-xs);
+  background-color: var(--canvas-subtle);
+  color: var(--text-muted);
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+}
+
+/* ==========================================================================
+   5. HOW IT WORKS (3D CONTINUOUS LOOP PROCESS)
+   ========================================================================== */
+
+.how-it-works-diagram {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  position: relative;
+  margin-top: 40px;
+  perspective: 1200px;
+}
+
+/* Visual Connector Line between steps */
+.how-it-works-diagram::before {
+  content: "";
+  position: absolute;
+  top: 42px;
+  left: 12%;
+  right: 12%;
+  height: 2px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--emerald-500) 0,
+    var(--emerald-500) 8px,
+    transparent 8px,
+    transparent 16px
+  );
+  z-index: 1;
+}
+
+.process-step-card {
+  position: relative;
+  z-index: 2;
+  background: linear-gradient(160deg, #ffffff 0%, #faf9f4 100%);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 38px 30px;
+  display: flex;
+  flex-direction: column;
+  overflow: visible;
+  transform-style: preserve-3d;
+  box-shadow: var(--shadow-3d-card), var(--border-bevel);
+}
+
+.process-step-card:hover {
+  border-color: var(--emerald-500);
+  box-shadow: var(--shadow-3d-hover), var(--border-bevel);
+}
+
+.process-step-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 22px;
+  transform: translateZ(16px);
+}
+
+.step-number {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background-color: var(--forest-900);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 0.98rem;
+  font-weight: 700;
+  border: 2px solid var(--canvas-surface);
+  box-shadow: 0 4px 0 var(--forest-950), 0 8px 16px rgba(15, 44, 29, 0.25);
+  transform: translateZ(28px);
+}
+
+.step-phase-tag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--emerald-600);
+  background-color: var(--emerald-50);
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  box-shadow: 0 2px 4px rgba(45,138,91,0.1);
+  transform: translateZ(20px);
+}
+
+.step-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--forest-900);
+  margin-bottom: 12px;
+  transform: translateZ(18px);
+}
+
+.step-desc {
+  font-size: 0.94rem;
+  color: var(--text-secondary);
+  line-height: 1.65;
+  margin-bottom: 22px;
+  transform: translateZ(12px);
+}
+
+.step-highlights {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border-subtle);
+  transform: translateZ(14px);
+}
+
+.step-highlight-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  color: var(--forest-800);
+  font-weight: 500;
+}
+
+.step-highlight-item svg {
+  width: 14px;
+  height: 14px;
+  color: var(--emerald-500);
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   6. FINAL CALL TO ACTION (CTA)
+   ========================================================================== */
+
+.final-cta-section {
+  padding-top: 90px;
+  padding-bottom: 90px;
+  background-color: var(--canvas-bg);
+}
+
+.cta-banner {
+  background-color: var(--forest-950);
+  background-image:
+    radial-gradient(circle at 80% 20%, rgba(45, 138, 91, 0.3) 0%, transparent 60%),
+    radial-gradient(circle at 10% 80%, rgba(22, 66, 44, 0.4) 0%, transparent 60%);
+  border: 1px solid var(--forest-800);
+  border-radius: var(--radius-lg);
+  padding: 80px 60px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  box-shadow: 0 35px 70px -15px rgba(5, 18, 11, 0.55),
+              0 20px 30px -10px rgba(5, 18, 11, 0.4),
+              inset 0 1px 0 rgba(255, 255, 255, 0.16),
+              inset 0 -2px 0 rgba(0, 0, 0, 0.5);
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.28s ease;
+}
+
+.cta-banner:hover {
+  border-color: rgba(110, 196, 151, 0.35);
+  box-shadow: 0 45px 90px -18px rgba(5, 18, 11, 0.7),
+              0 0 50px rgba(65, 168, 116, 0.16),
+              inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.cta-banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.cta-content {
+  position: relative;
+  z-index: 2;
+  max-width: 740px;
+  margin: 0 auto;
+}
+
+.cta-heading {
+  font-family: var(--font-serif);
+  font-size: clamp(2.4rem, 4.2vw, 3.6rem);
+  line-height: 1.15;
+  color: #ffffff;
+  margin-bottom: 20px;
+  font-weight: 500;
+}
+
+.cta-heading em {
+  font-style: italic;
+  color: var(--emerald-300);
+}
+
+.cta-subtext {
+  font-size: 1.15rem;
+  line-height: 1.65;
+  color: var(--text-inv-subtle);
+  margin-bottom: 38px;
+}
+
+.cta-btn-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+/* ==========================================================================
+   Responsive Breakpoints for Landing Page
+   ========================================================================== */
+
+@media (max-width: 960px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 50px;
+    text-align: center;
+  }
+
+  .hero-subtitle {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-cta-group {
+    justify-content: center;
+  }
+
+  .hero-metrics {
+    justify-content: center;
+  }
+
+  .about-intro-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .dimensions-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .pillar-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    padding: 36px;
+  }
+
+  .features-bento {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .how-it-works-diagram {
+    grid-template-columns: 1fr;
+  }
+
+  .how-it-works-diagram::before {
+    display: none;
+  }
+}
+
+@media (max-width: 680px) {
+  .hero-metrics {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+  }
+
+  .dimensions-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .features-bento {
+    grid-template-columns: 1fr;
+  }
+
+  .feature-bento-card.card-featured {
+    grid-column: span 1;
+  }
+
+  .pillar-grid {
+    padding: 24px;
+  }
+
+  .cta-banner {
+    padding: 50px 24px;
+  }
+}

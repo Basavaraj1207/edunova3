@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Edunova Authenticated Stakeholder Portal for Students, Colleges, and Corporate Partners.">
+  <meta name="theme-color" content="#0f2c1d">
+  <title>EDUNOVA — Stakeholder Portal</title>
+
+  <!-- Preconnect to Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body class="dashboard-page-body">
+
+  <!-- =======================================================================
+       1. AUTHENTICATED TOP NAVIGATION BAR
+       ======================================================================= -->
+  <header class="dashboard-header" role="banner">
+    <div class="dashboard-nav-container">
+      
+      <!-- Brand & Active Portal Badge -->
+      <div class="dashboard-brand-group">
+        <a href="index.html" class="brand-logo" aria-label="Edunova Home">
+          <svg class="brand-emblem" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="24" y="3" width="29.7" height="29.7" rx="5" transform="rotate(45 24 3)" stroke="currentColor" stroke-width="2" stroke-opacity="0.3" fill="none"/>
+            <rect x="24" y="7" width="24" height="24" rx="4" transform="rotate(45 24 7)" fill="currentColor" fill-opacity="0.12"/>
+            <rect x="24" y="7" width="24" height="24" rx="4" transform="rotate(45 24 7)" stroke="currentColor" stroke-width="2"/>
+            <path d="M19 16H29.5C31.5 16 32.5 17 32.5 19C32.5 21 31.5 22 29.5 22H21.5V26H28.5C30.5 26 31.5 27 31.5 29C31.5 31 30.5 32 28.5 32H19V16Z" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="14" y1="24" x2="34" y2="24" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="24" cy="11" r="2" fill="currentColor"/>
+          </svg>
+          <div class="brand-text">
+            <span class="brand-name">EDUNOVA</span>
+            <span class="brand-tagline">Academic &amp; Industry Ecosystem</span>
+          </div>
+        </a>
+
+        <span class="portal-role-pill" id="portal-role-pill">STUDENT PORTAL</span>
+      </div>
+
+      <!-- Quick Role View Switcher & User Profile -->
+      <div class="dashboard-nav-actions">
+        
+        <!-- Live Quick View Switcher (for instantaneous testing across Student / College / Company) -->
+        <div class="role-quick-switcher" role="group" aria-label="Switch stakeholder portal view">
+          <button type="button" class="quick-switch-btn active" data-switch-role="student">Student</button>
+          <button type="button" class="quick-switch-btn" data-switch-role="college">College</button>
+          <button type="button" class="quick-switch-btn" data-switch-role="company">Company</button>
+        </div>
+
+        <!-- Authenticated User Profile -->
+        <div class="user-profile-badge">
+          <div class="user-avatar-circle" id="user-avatar">AM</div>
+          <div class="user-info-text">
+            <span class="user-display-name" id="user-name">Student</span>
+            <span class="user-display-role" id="user-role-title">Candidate · CS &amp; AI</span>
+          </div>
+        </div>
+
+        <!-- Sign Out Action -->
+        <button type="button" class="btn-signout" id="btn-signout" aria-label="Sign out of portal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+            <polyline points="16 17 21 12 16 7"/>
+            <line x1="21" y1="12" x2="9" y2="12"/>
+          </svg>
+          <span>Sign Out</span>
+        </button>
+
+      </div>
+
+    </div>
+  </header>
+
+  <main id="main-content">
+    <div class="container">
+
+      <!-- =======================================================================
+           STUDENT MINIMAL DASHBOARD (My Status, Courses, Quizzes)
+           ======================================================================= -->
+      <div id="student-portal-view" class="student-dashboard" hidden>
+        <!-- Populated dynamically via js/dashboard.js -->
+      </div>
+
+      <!-- =======================================================================
+           COLLEGE INSTITUTIONAL DASHBOARD (Cohort, Drives, Curriculum, Approvals)
+           ======================================================================= -->
+      <div id="college-portal-view" class="college-dashboard" hidden>
+        <!-- Populated dynamically via js/dashboard.js -->
+      </div>
+
+      <!-- =======================================================================
+           COMPANY PORTAL VIEW (Terms & Permitted Scope)
+           ======================================================================= -->
+      <div id="stakeholder-portal-view" class="company-dashboard" hidden>
+        <!-- Populated dynamically via js/dashboard.js -->
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Scripts -->
+  <script src="js/main.js"></script>
+  <script type="module" src="js/firebase-backend.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/genai-course-data.js"></script>
+  <script src="js/webdev-course-data.js"></script>
+  <script src="js/ai-assistant.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Edunova is an integrated educational technology platform connecting students, colleges, and companies through verified skill architectures and institutional collaboration.">
+  <meta name="keywords" content="Edunova, education ecosystem, university placement, skill verification, career pathways, higher education technology">
+  <meta name="theme-color" content="#0f2c1d">
+  <title>EDUNOVA — Connecting Education with Opportunity</title>
+
+  <!-- Preconnect to Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/landing.css">
+</head>
+<body>
+
+  <!-- =======================================================================
+       1. NAVIGATION BAR
+       ======================================================================= -->
+  <header class="site-header" role="banner">
+    <div class="container nav-container">
+      <a href="#hero" class="brand-logo" aria-label="Edunova Home">
+        <svg class="brand-emblem" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="24" y="3" width="29.7" height="29.7" rx="5" transform="rotate(45 24 3)" stroke="currentColor" stroke-width="2" stroke-opacity="0.3" fill="none"/>
+          <rect x="24" y="7" width="24" height="24" rx="4" transform="rotate(45 24 7)" fill="currentColor" fill-opacity="0.12"/>
+          <rect x="24" y="7" width="24" height="24" rx="4" transform="rotate(45 24 7)" stroke="currentColor" stroke-width="2"/>
+          <path d="M19 16H29.5C31.5 16 32.5 17 32.5 19C32.5 21 31.5 22 29.5 22H21.5V26H28.5C30.5 26 31.5 27 31.5 29C31.5 31 30.5 32 28.5 32H19V16Z" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <line x1="14" y1="24" x2="34" y2="24" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="24" cy="11" r="2" fill="currentColor"/>
+        </svg>
+        <div class="brand-text">
+          <span class="brand-name">EDUNOVA</span>
+          <span class="brand-tagline">Academic &amp; Industry Ecosystem</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Menu -->
+      <nav class="nav-menu-wrapper" role="navigation" aria-label="Main Navigation">
+        <ul class="nav-menu">
+          <li><a href="#hero" class="nav-link active">Home</a></li>
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#pillars" class="nav-link">Ecosystem</a></li>
+          <li><a href="#features" class="nav-link">Features</a></li>
+          <li><a href="#how-it-works" class="nav-link">How It Works</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <!-- Desktop Nav Actions -->
+      <div class="nav-actions">
+        <a href="login.html" class="nav-login-btn">Sign In</a>
+        <a href="login.html" class="btn btn-primary btn-pill btn-shimmer">
+          <span>Get Started</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </a>
+      </div>
+
+      <!-- Mobile Hamburger Button -->
+      <button class="mobile-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer-backdrop" aria-hidden="true"></div>
+  <aside class="mobile-drawer" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
+    <div class="mobile-drawer-header">
+      <div class="brand-text">
+        <span class="brand-name">EDUNOVA</span>
+        <span class="brand-tagline">Educational Ecosystem</span>
+      </div>
+    </div>
+    <ul class="mobile-nav-menu">
+      <li><a href="#hero" class="mobile-nav-link">Home</a></li>
+      <li><a href="#about" class="mobile-nav-link">About Edunova</a></li>
+      <li><a href="#pillars" class="mobile-nav-link">The Three Pillars</a></li>
+      <li><a href="#features" class="mobile-nav-link">Platform Capabilities</a></li>
+      <li><a href="#how-it-works" class="mobile-nav-link">How It Works</a></li>
+      <li><a href="#contact" class="mobile-nav-link">Institutional Contact</a></li>
+    </ul>
+    <div class="mobile-drawer-footer">
+      <a href="login.html" class="btn btn-primary btn-shimmer" style="width: 100%;">
+        <span>Sign In to Portal</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+          <polyline points="12 5 19 12 12 19"></polyline>
+        </svg>
+      </a>
+    </div>
+  </aside>
+
+  <main id="main-content">
+
+    <!-- =======================================================================
+         2. HERO SECTION
+         ======================================================================= -->
+    <section id="hero" class="hero-section" aria-labelledby="hero-heading">
+      <div class="container">
+        <div class="hero-grid">
+          
+          <!-- Hero Text & Value Proposition -->
+          <div class="hero-content">
+            <span class="eyebrow reveal-on-scroll">● Unified Educational Infrastructure</span>
+            <h1 id="hero-heading" class="hero-title reveal-on-scroll stagger-1">
+              Connecting Education with <em>Opportunity.</em>
+            </h1>
+            <p class="hero-subtitle reveal-on-scroll stagger-2">
+              An integrated ecosystem empowering students, connecting colleges and helping companies discover tomorrow's talent.
+            </p>
+
+            <div class="hero-cta-group reveal-on-scroll stagger-3">
+              <a href="login.html" class="btn btn-primary btn-shimmer">
+                <span>Get Started</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </a>
+              <a href="#about" class="btn btn-secondary">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+                </svg>
+                <span>Explore Platform</span>
+              </a>
+            </div>
+
+            <!-- Trust Metrics Strip -->
+            <div class="hero-metrics reveal-on-scroll stagger-4">
+              <div class="metric-item">
+                <span class="metric-value" data-counter-target="480" data-counter-suffix="+">480+</span>
+                <span class="metric-label">Institutions</span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-value" data-counter-target="120000" data-counter-suffix="+">120k+</span>
+                <span class="metric-label">Students</span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-value" data-counter-target="3400" data-counter-suffix="+">3,400+</span>
+                <span class="metric-label">Companies</span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-value" data-counter-target="99.4" data-counter-suffix="%">99.4%</span>
+                <span class="metric-label">Integrity</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero Meaningful Educational Visual (Tri-Pillar 3D Spatial Holographic Nexus) -->
+          <div class="hero-visual-wrapper reveal-on-scroll stagger-2">
+            <div class="nexus-3d-stage" id="nexus-3d-stage" aria-label="Interactive Tri-Pillar Ecosystem Visual">
+              
+              <!-- Layer 1: Ambient 3D Depth Nebula & Perspective Ground Grid -->
+              <div class="nexus-3d-depth-floor" aria-hidden="true"></div>
+              <div class="nexus-3d-ambient-glow" aria-hidden="true"></div>
+
+              <!-- Layer 2: True 3D Gyroscopic Orbital Rings (Accurately Centered in 3D Space) -->
+              <div class="nexus-gyro-ring ring-outer" aria-hidden="true">
+                <span class="gyro-satellite sat-1"></span>
+              </div>
+              <div class="nexus-gyro-ring ring-inner" aria-hidden="true">
+                <span class="gyro-satellite sat-2"></span>
+              </div>
+              <div class="nexus-gyro-ring ring-equatorial" aria-hidden="true"></div>
+
+              <!-- Layer 3: Dynamic Telemetry Vector Web (SVG Connector Rays in Z-Plane) -->
+              <svg class="nexus-svg-connectors" viewBox="0 0 520 520" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <defs>
+                  <linearGradient id="beamGreen" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#34d399" stop-opacity="0.8"/>
+                    <stop offset="100%" stop-color="#059669" stop-opacity="0.2"/>
+                  </linearGradient>
+                </defs>
+                <!-- Outer Triangle Connector Loop -->
+                <polygon points="260,82 105,370 415,370" stroke="#34d399" stroke-width="1.8" stroke-dasharray="6 6" fill="none" class="animated-path"/>
+                <!-- Rays from Central Core to the 3 Nodes -->
+                <line x1="260" y1="260" x2="260" y2="82" stroke="#6ee7b7" stroke-width="1.5" stroke-opacity="0.6"/>
+                <line x1="260" y1="260" x2="105" y2="370" stroke="#6ee7b7" stroke-width="1.5" stroke-opacity="0.6"/>
+                <line x1="260" y1="260" x2="415" y2="370" stroke="#6ee7b7" stroke-width="1.5" stroke-opacity="0.6"/>
+                <!-- Coordinate Orbital Rings -->
+                <circle cx="260" cy="260" r="160" stroke="#10b981" stroke-width="1" stroke-opacity="0.2" stroke-dasharray="4 6"/>
+                <circle cx="260" cy="260" r="95" stroke="#34d399" stroke-width="1.2" stroke-opacity="0.35"/>
+              </svg>
+
+              <!-- Layer 4: Central Holographic Core (EDUNOVA CORE NEXUS in Z-Space) -->
+              <div class="nexus-core-3d" aria-hidden="true">
+                <div class="core-aura-pulse"></div>
+                <div class="core-shield">
+                  <div class="core-emblem-inner">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                      <polygon points="12 2 2 7 12 12 22 7 12 2"/>
+                      <polyline points="2 17 12 22 22 17"/>
+                      <polyline points="2 12 12 17 22 12"/>
+                    </svg>
+                  </div>
+                  <div class="core-title">EDUNOVA</div>
+                  <div class="core-sub">CORE NEXUS</div>
+                </div>
+              </div>
+
+              <!-- Layer 5: The Three Floating 3D Stakeholder Badges (True 3D Z-Space) -->
+              <!-- NODE 1: STUDENTS (Top) -->
+              <div class="nexus-node-card node-students" data-nexus-role="students" role="button" tabindex="0" aria-label="Student Ecosystem Node">
+                <div class="node-icon-box">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+                    <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+                  </svg>
+                </div>
+                <div class="node-content">
+                  <div class="node-badge-row">
+                    <span class="node-name">STUDENTS</span>
+                    <span class="node-status-dot"></span>
+                  </div>
+                  <span class="node-metric">14,200+ Verified Skills</span>
+                </div>
+              </div>
+
+              <!-- NODE 2: COLLEGES (Bottom-Left) -->
+              <div class="nexus-node-card node-colleges" data-nexus-role="colleges" role="button" tabindex="0" aria-label="Colleges Ecosystem Node">
+                <div class="node-icon-box">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 21h18M3 10h18M5 10v11M19 10v11M9 10v11M14 10v11M12 2L2 7h20L12 2z"/>
+                  </svg>
+                </div>
+                <div class="node-content">
+                  <div class="node-badge-row">
+                    <span class="node-name">COLLEGES</span>
+                    <span class="node-status-dot"></span>
+                  </div>
+                  <span class="node-metric">480+ Institutions</span>
+                </div>
+              </div>
+
+              <!-- NODE 3: COMPANIES (Bottom-Right) -->
+              <div class="nexus-node-card node-companies" data-nexus-role="companies" role="button" tabindex="0" aria-label="Companies Ecosystem Node">
+                <div class="node-icon-box">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="2" y="7" width="20" height="14" rx="2" ry="2"/>
+                    <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+                  </svg>
+                </div>
+                <div class="node-content">
+                  <div class="node-badge-row">
+                    <span class="node-name">COMPANIES</span>
+                    <span class="node-status-dot"></span>
+                  </div>
+                  <span class="node-metric">3,400+ Pipelines</span>
+                </div>
+              </div>
+
+              <!-- Layer 6: Floating Telemetry HUD Strip (Foreground Z-Space) -->
+              <div class="nexus-telemetry-chip">
+                <div class="telemetry-status">
+                  <span class="telemetry-pulse"></span>
+                  <span id="telemetry-status-text">TRI-PILLAR NEXUS ONLINE</span>
+                </div>
+                <div class="telemetry-reading" id="telemetry-reading">
+                  System Latency: 12ms · Integrity: 100%
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         3. ABOUT EDUNOVA SECTION
+         ======================================================================= -->
+    <section id="about" class="section-wrapper section-subtle" aria-labelledby="about-heading">
+      <div class="container">
+        
+        <div class="about-intro-grid">
+          <div class="reveal-from-left">
+            <span class="eyebrow">● Architectural Philosophy</span>
+            <blockquote class="about-statement" id="about-heading">
+              Modern education requires a <em>unified architecture</em> where learning directly translates to institutional rigor and verified career opportunity.
+            </blockquote>
+          </div>
+          <div class="about-narrative reveal-from-right stagger-1">
+            <p>
+              Edunova bridges the longstanding divide separating higher education, ambitious students, and forward-thinking enterprises. Rather than functioning as disparate point solutions or generic job portals, Edunova operates as a single cohesive ecosystem.
+            </p>
+            <p>
+              By aligning real-world industry competencies with accredited collegiate syllabi and personalized student growth tracks, we transform how academic talent is nurtured, verified, and discovered.
+            </p>
+          </div>
+        </div>
+
+        <!-- The 6 Interconnected Core Dimensions -->
+        <div class="section-header" style="margin-bottom: 40px;">
+          <span class="eyebrow">● Ecosystem Synthesis</span>
+          <h2 class="section-title">The Six Connected Dimensions</h2>
+          <p class="section-subtitle">How Edunova integrates the complete lifecycle of learning, institutional governance, and career fulfillment.</p>
+        </div>
+
+        <div class="dimensions-grid">
+          <!-- 1. Learning -->
+          <article class="dimension-card tilt-3d reveal-flip-3d stagger-1">
+            <span class="dimension-index">DIMENSION // 01</span>
+            <div class="dimension-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+              </svg>
+            </div>
+            <h3 class="dimension-title">Personalized Learning</h3>
+            <p class="dimension-desc">
+              Adaptive pedagogical frameworks that harmonize standard university curricula with individualized student pacing, interest areas, and mastery checkpoints.
+            </p>
+          </article>
+
+          <!-- 2. Academic Development -->
+          <article class="dimension-card tilt-3d reveal-flip-3d stagger-2">
+            <span class="dimension-index">DIMENSION // 02</span>
+            <div class="dimension-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="20" x2="18" y2="10"></line>
+                <line x1="12" y1="20" x2="12" y2="4"></line>
+                <line x1="6" y1="20" x2="6" y2="14"></line>
+              </svg>
+            </div>
+            <h3 class="dimension-title">Academic Development</h3>
+            <p class="dimension-desc">
+              Comprehensive institutional tracking of intellectual development, foundational coursework, theoretical understanding, and continuous scholastic evaluation.
+            </p>
+          </article>
+
+          <!-- 3. Skills -->
+          <article class="dimension-card tilt-3d reveal-flip-3d stagger-3">
+            <span class="dimension-index">DIMENSION // 03</span>
+            <div class="dimension-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+              </svg>
+            </div>
+            <h3 class="dimension-title">Applied Skills</h3>
+            <p class="dimension-desc">
+              Competency-based validation of practical capabilities, modern technical proficiencies, problem-solving dexterity, and industry-standard toolchains.
+            </p>
+          </article>
+
+          <!-- 4. Career Opportunities -->
+          <article class="dimension-card tilt-3d reveal-flip-3d stagger-4">
+            <span class="dimension-index">DIMENSION // 04</span>
+            <div class="dimension-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+            </div>
+            <h3 class="dimension-title">Career Opportunities</h3>
+            <p class="dimension-desc">
+              Direct pathways connecting verified competencies to internships, early-career fellowships, graduate trainee programs, and full-time hiring placements.
+            </p>
+          </article>
+
+          <!-- 5. Institutional Collaboration -->
+          <article class="dimension-card tilt-3d reveal-flip-3d stagger-5">
+            <span class="dimension-index">DIMENSION // 05</span>
+            <div class="dimension-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+            </div>
+            <h3 class="dimension-title">Institutional Collaboration</h3>
+            <p class="dimension-desc">
+              Inter-collegiate faculty networks, shared curriculum governance, peer benchmarking, and unified academic administration across partner institutions.
+            </p>
+          </article>
+
+          <!-- 6. Industry Connections -->
+          <article class="dimension-card tilt-3d reveal-flip-3d stagger-6">
+            <span class="dimension-index">DIMENSION // 06</span>
+            <div class="dimension-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+              </svg>
+            </div>
+            <h3 class="dimension-title">Industry Connections</h3>
+            <p class="dimension-desc">
+              Continuous enterprise consultation, sponsored capstone challenges, curriculum advisory boards, and direct corporate recruitment pipelines.
+            </p>
+          </article>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         4. THE THREE PILLARS SECTION
+         ======================================================================= -->
+    <section id="pillars" class="section-wrapper" aria-labelledby="pillars-heading">
+      <div class="container">
+        
+        <div class="section-header">
+          <span class="eyebrow">● Distinct Stakeholder Environments</span>
+          <h2 id="pillars-heading" class="section-title">The Three Pillars</h2>
+          <p class="section-subtitle">
+            Edunova delivers purposeful, dedicated environments engineered specifically for students, collegiate institutions, and hiring enterprises.
+          </p>
+        </div>
+
+        <!-- Interactive Pillar Switcher Tabs -->
+        <div class="pillars-tabs-nav reveal-on-scroll">
+          <button class="pillar-tab-btn active" data-target="students" aria-label="Show Student Pillar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+              <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+            </svg>
+            <span>01. For Students</span>
+          </button>
+          <button class="pillar-tab-btn" data-target="colleges" aria-label="Show College Pillar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 21h18M3 10h18M5 10v11M19 10v11M9 10v11M14 10v11M12 2L2 7h20L12 2z"/>
+            </svg>
+            <span>02. For Colleges</span>
+          </button>
+          <button class="pillar-tab-btn" data-target="companies" aria-label="Show Company Pillar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="7" width="20" height="14" rx="2" ry="2"/>
+              <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+            </svg>
+            <span>03. For Companies</span>
+          </button>
+        </div>
+
+        <!-- PILLAR 1: STUDENTS -->
+        <div id="pillar-students" class="pillar-showcase active">
+          <div class="pillar-grid">
+            <div class="pillar-info reveal-from-left">
+              <span class="pillar-tag pillar-tag-student">Student Environment</span>
+              <h3 class="pillar-title">Empowering Academic Growth &amp; Career Preparation</h3>
+              <p class="pillar-lead">
+                A learning and career development environment that supports academic growth, skill development, projects and career preparation.
+              </p>
+              <ul class="pillar-features-list">
+                <li class="pillar-feature-item">
+                  <div class="pillar-feature-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                  </div>
+                  <div class="pillar-feature-text">
+                    <strong>Verifiable Competency Ledger</strong>
+                    <span>Build a permanent record of validated technical skills and academic achievements.</span>
+                  </div>
+                </li>
+                <li class="pillar-feature-item">
+                  <div class="pillar-feature-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                  </div>
+                  <div class="pillar-feature-text">
+                    <strong>Collaborative Capstone Repositories</strong>
+                    <span>Showcase real-world project outcomes evaluated by professors and industry mentors.</span>
+                  </div>
+                </li>
+                <li class="pillar-feature-item">
+                  <div class="pillar-feature-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                  </div>
+                  <div class="pillar-feature-text">
+                    <strong>Algorithmic Opportunity Matching</strong>
+                    <span>Connect directly with hiring organizations seeking your specific validated strengths.</span>
+                  </div>
+                </li>
+              </ul>
+              <a href="login.html" class="btn btn-primary btn-shimmer">
+                <span>Access Student Portal</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </a>
+            </div>
+
+            <!-- Student Architectural Visual Panel -->
+            <div class="pillar-demo-panel tilt-3d reveal-from-right">
+              <div class="demo-panel-header">
+                <span class="demo-panel-title">STUDENT MILESTONE LEDGER</span>
+                <span class="demo-panel-badge">STATUS // ACCREDITED</span>
+              </div>
+              <div class="student-skill-ledger">
+                <div class="ledger-row">
+                  <div class="ledger-info">
+                    <h4>Distributed Systems &amp; Concurrency</h4>
+                    <p>Verified by Dept. of Computer Science · Capstone Level</p>
+                  </div>
+                  <div class="ledger-progress">
+                    <div class="progress-bar-wrap">
+                      <div class="progress-bar-fill" data-target-width="94%" style="width: 0%;"></div>
+                    </div>
+                    <span class="progress-pct">94%</span>
+                  </div>
+                </div>
+                <div class="ledger-row">
+                  <div class="ledger-info">
+                    <h4>Statistical Modeling &amp; Data Ethics</h4>
+                    <p>Verified through Inter-Collegiate Challenge</p>
+                  </div>
+                  <div class="ledger-progress">
+                    <div class="progress-bar-wrap">
+                      <div class="progress-bar-fill" data-target-width="88%" style="width: 0%;"></div>
+                    </div>
+                    <span class="progress-pct">88%</span>
+                  </div>
+                </div>
+                <div class="ledger-row">
+                  <div class="ledger-info">
+                    <h4>Full-Stack Architecture &amp; Cloud Operations</h4>
+                    <p>Sponsored Industry Challenge with Tier-1 Partner</p>
+                  </div>
+                  <div class="ledger-progress">
+                    <div class="progress-bar-wrap">
+                      <div class="progress-bar-fill" data-target-width="98%" style="width: 0%;"></div>
+                    </div>
+                    <span class="progress-pct">98%</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PILLAR 2: COLLEGES -->
+        <div id="pillar-colleges" class="pillar-showcase">
+          <div class="pillar-grid">
+            <div class="pillar-info reveal-from-left">
+              <span class="pillar-tag pillar-tag-college">Institutional Environment</span>
+              <h3 class="pillar-title">Unified Academic Governance &amp; Placements</h3>
+              <p class="pillar-lead">
+                An institutional ecosystem supporting academic coordination, student development, faculty collaboration and placement activities.
+              </p>
+              <ul class="pillar-features-list">
+                <li class="pillar-feature-item">
+                  <div class="pillar-feature-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                  </div>
+                  <div class="pillar-feature-text">
+                    <strong>Curriculum &amp; Industry Alignment</strong>
+                    <span>Audit syllabus content against real-time corporate competency benchmarks.</span>
+                  </div>
+                </li>
+                <li class="pillar-feature-item">
+                  <div class="pillar-feature-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                  </div>
+                  <div class="pillar-feature-text">
+                    <strong>Unified Placement Command Center</strong>
+                    <span>Coordinate corporate visits, campus recruitment drives, and student credential dispatch.</span>
+                  </div>
+                </li>
+                <li class="pillar-feature-item">
+                  <div class="pillar-feature-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                  </div>
+                  <div class="pillar-feature-text">
+                    <strong>Cross-Faculty Collaboration Networks</strong>
+                    <span>Share instructional research, co-teach interdisciplinary modules, and track department metrics.</span>
+                  </div>
+                </li>
+              </ul>
+              <a href="login.html" class="btn btn-primary btn-shimmer">
+                <span>Access College Portal</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </a>
+            </div>
+
+            <!-- College Architectural Visual Panel -->
+            <div class="pillar-demo-panel tilt-3d reveal-from-right">
+              <div class="demo-panel-header">
+                <span class="demo-panel-title">INSTITUTIONAL METRIC NEXUS</span>
+                <span class="demo-panel-badge">ACADEMIC YEAR 2026</span>
+              </div>
+              <div class="college-nexus-board">
+                <div class="board-card">
+                  <div class="board-metric">94.8%</div>
+                  <div class="board-label">Placement Readiness Index</div>
+                  <div class="board-tags">
+                    <span class="board-tag">+6.2% YoY</span>
+                    <span class="board-tag">Verified</span>
+                  </div>
+                </div>
+                <div class="board-card">
+                  <div class="board-metric">142</div>
+                  <div class="board-label">Active Corporate Partnerships</div>
+                  <div class="board-tags">
+                    <span class="board-tag">Multi-National</span>
+                  </div>
+                </div>
+                <div class="board-card board-card-full">
+                  <div class="board-label" style="margin-bottom: 8px;">Curriculum Industry Sync Status</div>
+                  <div class="progress-bar-wrap" style="width: 100%; height: 8px;">
+                    <div class="progress-bar-fill" data-target-width="91%" style="width: 0%;"></div>
+                  </div>
+                  <div class="board-tags" style="margin-top: 12px;">
+                    <span class="board-tag">Engineering: 96%</span>
+                    <span class="board-tag">Business &amp; Analytics: 92%</span>
+                    <span class="board-tag">Applied Sciences: 87%</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PILLAR 3: COMPANIES -->
+        <div id="pillar-companies" class="pillar-showcase">
+          <div class="pillar-grid">
+            <div class="pillar-info reveal-from-left">
+              <span class="pillar-tag pillar-tag-company">Enterprise Environment</span>
+              <h3 class="pillar-title">Direct Talent Discovery &amp; University Partnerships</h3>
+              <p class="pillar-lead">
+                An industry connection platform that helps organizations discover talent, communicate opportunities and connect with educational institutions.
+              </p>
+              <ul class="pillar-features-list">
+                <li class="pillar-feature-item">
+                  <div class="pillar-feature-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                  </div>
+                  <div class="pillar-feature-text">
+                    <strong>Competency-Based Candidate Filtration</strong>
+                    <span>Identify early-career professionals through verified project proofs rather than unverified resumes.</span>
+                  </div>
+                </li>
+                <li class="pillar-feature-item">
+                  <div class="pillar-feature-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                  </div>
+                  <div class="pillar-feature-text">
+                    <strong>Sponsored Collegiate Capstones</strong>
+                    <span>Propose authentic industry problems to university departments and mentor potential recruits.</span>
+                  </div>
+                </li>
+                <li class="pillar-feature-item">
+                  <div class="pillar-feature-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                  </div>
+                  <div class="pillar-feature-text">
+                    <strong>Direct Institutional Relations</strong>
+                    <span>Engage directly with faculty leadership and career offices through formal partnership channels.</span>
+                  </div>
+                </li>
+              </ul>
+              <a href="login.html" class="btn btn-primary btn-shimmer">
+                <span>Access Company Portal</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </a>
+            </div>
+
+            <!-- Company Architectural Visual Panel -->
+            <div class="pillar-demo-panel tilt-3d reveal-from-right">
+              <div class="demo-panel-header">
+                <span class="demo-panel-title">TALENT DISCOVERY PIPELINE</span>
+                <span class="demo-panel-badge">ENTERPRISE VERIFIED</span>
+              </div>
+              <div class="company-talent-lattice">
+                <div class="lattice-item">
+                  <div>
+                    <div class="lattice-role">Autonomous Systems Research Fellow</div>
+                    <div class="lattice-meta">Stanford · Robotics &amp; AI Lab · 3 Verified Projects</div>
+                  </div>
+                  <span class="lattice-match">98.2% FIT</span>
+                </div>
+                <div class="lattice-item">
+                  <div>
+                    <div class="lattice-role">Quantitative Systems Engineer</div>
+                    <div class="lattice-meta">MIT · Department of Applied Mathematics</div>
+                  </div>
+                  <span class="lattice-match">96.5% FIT</span>
+                </div>
+                <div class="lattice-item">
+                  <div>
+                    <div class="lattice-role">Enterprise Cloud Architect Trainee</div>
+                    <div class="lattice-meta">Cambridge · Computer Laboratory</div>
+                  </div>
+                  <span class="lattice-match">95.0% FIT</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         5. FEATURES SECTION
+         ======================================================================= -->
+    <section id="features" class="section-wrapper section-subtle" aria-labelledby="features-heading">
+      <div class="container">
+        
+        <div class="section-header">
+          <span class="eyebrow">● Comprehensive Architecture</span>
+          <h2 id="features-heading" class="section-title">Engineered Capabilities</h2>
+          <p class="section-subtitle">
+            An end-to-end suite of platform capabilities designed to empower academic achievement, institutional efficiency, and enterprise talent acquisition.
+          </p>
+        </div>
+
+        <div class="features-bento">
+          
+          <!-- 1. Personalized Learning -->
+          <article class="feature-bento-card tilt-3d card-featured reveal-scale stagger-1">
+            <div class="feature-icon-wrapper">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 20h9"></path>
+                <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+              </svg>
+            </div>
+            <h3 class="feature-title">Personalized Learning</h3>
+            <p class="feature-body">
+              Dynamic diagnostic diagnostics evaluate every learner's knowledge gaps, providing contextual learning recommendations that seamlessly complement classroom lectures and departmental syllabi.
+            </p>
+            <div class="feature-tags-strip">
+              <span class="feature-mini-tag">Adaptive Pacing</span>
+              <span class="feature-mini-tag">Contextual Exercises</span>
+              <span class="feature-mini-tag">Mastery Verification</span>
+            </div>
+          </article>
+
+          <!-- 2. Study Resources -->
+          <article class="feature-bento-card tilt-3d reveal-scale stagger-2">
+            <div class="feature-icon-wrapper">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+              </svg>
+            </div>
+            <h3 class="feature-title">Study Resources</h3>
+            <p class="feature-body">
+              Peer-reviewed academic repositories, recorded departmental lectures, faculty lecture notes, and digital libraries organized cleanly by course codes.
+            </p>
+            <div class="feature-tags-strip">
+              <span class="feature-mini-tag">Curated Repositories</span>
+              <span class="feature-mini-tag">Course Code Sync</span>
+            </div>
+          </article>
+
+          <!-- 3. Skill Development -->
+          <article class="feature-bento-card tilt-3d reveal-scale stagger-3">
+            <div class="feature-icon-wrapper">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                <polyline points="2 17 12 22 22 17"></polyline>
+                <polyline points="2 12 12 17 22 12"></polyline>
+              </svg>
+            </div>
+            <h3 class="feature-title">Skill Development</h3>
+            <p class="feature-body">
+              Hands-on lab modules tailored to industry-standard tools, programming frameworks, and enterprise software stacks with automatic code validation.
+            </p>
+            <div class="feature-tags-strip">
+              <span class="feature-mini-tag">Practical Labs</span>
+              <span class="feature-mini-tag">Benchmarked Scoring</span>
+            </div>
+          </article>
+
+          <!-- 4. Academic Management -->
+          <article class="feature-bento-card tilt-3d reveal-scale stagger-4">
+            <div class="feature-icon-wrapper">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+            </div>
+            <h3 class="feature-title">Academic Management</h3>
+            <p class="feature-body">
+              Streamlined institutional administration for department heads and deans, including grading synchronization, semester scheduling, and attendance oversight.
+            </p>
+            <div class="feature-tags-strip">
+              <span class="feature-mini-tag">Syllabus Governance</span>
+              <span class="feature-mini-tag">Departmental Telemetry</span>
+            </div>
+          </article>
+
+          <!-- 5. Project Portfolios -->
+          <article class="feature-bento-card tilt-3d reveal-scale stagger-5">
+            <div class="feature-icon-wrapper">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                <line x1="8" y1="21" x2="16" y2="21"></line>
+                <line x1="12" y1="17" x2="12" y2="21"></line>
+              </svg>
+            </div>
+            <h3 class="feature-title">Project Portfolios</h3>
+            <p class="feature-body">
+              Cryptographically verifiable student portfolios containing live code repositories, capstone documentation, and signed professor endorsements.
+            </p>
+            <div class="feature-tags-strip">
+              <span class="feature-mini-tag">Live Demonstration</span>
+              <span class="feature-mini-tag">Faculty Endorsements</span>
+            </div>
+          </article>
+
+          <!-- 6. Career Guidance -->
+          <article class="feature-bento-card tilt-3d reveal-scale stagger-6">
+            <div class="feature-icon-wrapper">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+              </svg>
+            </div>
+            <h3 class="feature-title">Career Guidance</h3>
+            <p class="feature-body">
+              Data-backed career advisory mapping student aptitude to emerging global industries, compensation trends, and required prerequisite competencies.
+            </p>
+            <div class="feature-tags-strip">
+              <span class="feature-mini-tag">Trajectory Modeling</span>
+              <span class="feature-mini-tag">Industry Benchmarking</span>
+            </div>
+          </article>
+
+          <!-- 7. Placement Opportunities -->
+          <article class="feature-bento-card tilt-3d card-featured reveal-scale stagger-7">
+            <div class="feature-icon-wrapper">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="8.5" cy="7" r="4"></circle>
+                <polyline points="17 11 19 13 23 9"></polyline>
+              </svg>
+            </div>
+            <h3 class="feature-title">Placement Opportunities</h3>
+            <p class="feature-body">
+              Campus recruitment orchestration that replaces fragmented spreadsheets with verified student rosters, scheduled campus interviews, and automated offer management.
+            </p>
+            <div class="feature-tags-strip">
+              <span class="feature-mini-tag">Unified Interview Slots</span>
+              <span class="feature-mini-tag">Offer Validation</span>
+              <span class="feature-mini-tag">Zero Credential Fraud</span>
+            </div>
+          </article>
+
+          <!-- 8. Industry Collaboration -->
+          <article class="feature-bento-card tilt-3d reveal-scale stagger-8">
+            <div class="feature-icon-wrapper">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="18" cy="5" r="3"></circle>
+                <circle cx="6" cy="12" r="3"></circle>
+                <circle cx="18" cy="19" r="3"></circle>
+                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+              </svg>
+            </div>
+            <h3 class="feature-title">Industry Collaboration</h3>
+            <p class="feature-body">
+              Direct institutional advisory channels enabling corporations to partner with academic departments on cutting-edge research, curriculum audits, and equipment grants.
+            </p>
+            <div class="feature-tags-strip">
+              <span class="feature-mini-tag">Advisory Boards</span>
+              <span class="feature-mini-tag">Research Grants</span>
+            </div>
+          </article>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         6. HOW IT WORKS (STRUCTURED VISUAL COMPOSITION)
+         ======================================================================= -->
+    <section id="how-it-works" class="section-wrapper" aria-labelledby="how-it-works-heading">
+      <div class="container">
+        
+        <div class="section-header">
+          <span class="eyebrow">● Synthesis in Practice</span>
+          <h2 id="how-it-works-heading" class="section-title">How the Ecosystem Connects</h2>
+          <p class="section-subtitle">
+            A continuous three-stage loop transforming theoretical learning into verified corporate readiness.
+          </p>
+        </div>
+
+        <div class="how-it-works-diagram">
+          
+          <!-- STEP 1 -->
+          <div class="process-step-card tilt-3d reveal-from-left stagger-1">
+            <div class="process-step-header">
+              <div class="step-number">01</div>
+              <span class="step-phase-tag">PHASE 01: FOUNDATION</span>
+            </div>
+            <h3 class="step-title">Curriculum Alignment &amp; Rigorous Learning</h3>
+            <p class="step-desc">
+              Colleges integrate verified industry competency frameworks into their core academic courses. Students acquire rigorous foundational theory alongside practical lab work.
+            </p>
+            <ul class="step-highlights">
+              <li class="step-highlight-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Accredited course syllabus synchronization</span>
+              </li>
+              <li class="step-highlight-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Adaptive study resources &amp; assessments</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- STEP 2 -->
+          <div class="process-step-card tilt-3d reveal-scale stagger-2">
+            <div class="process-step-header">
+              <div class="step-number">02</div>
+              <span class="step-phase-tag">PHASE 02: VALIDATION</span>
+            </div>
+            <h3 class="step-title">Applied Capstones &amp; Skill Verification</h3>
+            <p class="step-desc">
+              Students build comprehensive project portfolios based on authentic enterprise challenges. Academic faculty and corporate mentors evaluate and certify competencies.
+            </p>
+            <ul class="step-highlights">
+              <li class="step-highlight-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Sponsored real-world problem sets</span>
+              </li>
+              <li class="step-highlight-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Cryptographically verifiable skill ledger</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- STEP 3 -->
+          <div class="process-step-card tilt-3d reveal-from-right stagger-3">
+            <div class="process-step-header">
+              <div class="step-number">03</div>
+              <span class="step-phase-tag">PHASE 03: OPPORTUNITY</span>
+            </div>
+            <h3 class="step-title">Verified Discovery &amp; Career Placement</h3>
+            <p class="step-desc">
+              Companies search and engage candidates based on proven, verifiable output rather than unvetted claims. Placement drives operate with zero administrative friction.
+            </p>
+            <ul class="step-highlights">
+              <li class="step-highlight-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Proof-based talent discovery lattice</span>
+              </li>
+              <li class="step-highlight-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Direct campus placement orchestration</span>
+              </li>
+            </ul>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         7. FINAL CALL TO ACTION (CTA)
+         ======================================================================= -->
+    <section class="final-cta-section" aria-labelledby="cta-heading">
+      <div class="container">
+        <div class="cta-banner tilt-3d reveal-scale">
+          <div class="cta-content">
+            <span class="eyebrow eyebrow-light">● Join the Ecosystem</span>
+            <h2 id="cta-heading" class="cta-heading">
+              Build the Future of Learning with <em>Edunova.</em>
+            </h2>
+            <p class="cta-subtext">
+              Whether you are an ambitious student, an academic leader, or an enterprise seeking tomorrow's top minds, Edunova provides the integrated architecture for verified excellence.
+            </p>
+            <div class="cta-btn-wrapper">
+              <a href="login.html" class="btn btn-emerald btn-shimmer" style="padding: 15px 34px; font-size: 1.05rem;">
+                <span>Get Started</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </a>
+              <a href="#about" class="btn btn-outline-dark" style="padding: 15px 30px; font-size: 1.05rem;">
+                <span>Learn More</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =======================================================================
+       8. FOOTER
+       ======================================================================= -->
+  <footer id="contact" class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-top">
+        
+        <!-- Brand Summary -->
+        <div class="footer-brand">
+          <a href="#hero" class="brand-logo" aria-label="Edunova Home">
+            <svg class="brand-emblem" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="24" y="3" width="29.7" height="29.7" rx="5" transform="rotate(45 24 3)" stroke="currentColor" stroke-width="2" stroke-opacity="0.3" fill="none"/>
+              <rect x="24" y="7" width="24" height="24" rx="4" transform="rotate(45 24 7)" fill="currentColor" fill-opacity="0.12"/>
+              <rect x="24" y="7" width="24" height="24" rx="4" transform="rotate(45 24 7)" stroke="currentColor" stroke-width="2"/>
+              <path d="M19 16H29.5C31.5 16 32.5 17 32.5 19C32.5 21 31.5 22 29.5 22H21.5V26H28.5C30.5 26 31.5 27 31.5 29C31.5 31 30.5 32 28.5 32H19V16Z" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <line x1="14" y1="24" x2="34" y2="24" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="24" cy="11" r="2" fill="currentColor"/>
+            </svg>
+            <div class="brand-text">
+              <span class="brand-name">EDUNOVA</span>
+              <span class="brand-tagline">Academic &amp; Industry Ecosystem</span>
+            </div>
+          </a>
+          <p class="footer-desc">
+            An integrated educational technology platform connecting students, colleges, and companies through verified skill architectures and institutional collaboration.
+          </p>
+        </div>
+
+        <!-- Col 1: Platform -->
+        <div class="footer-col">
+          <h4 class="footer-col-title">Platform</h4>
+          <ul class="footer-links">
+            <li><a href="#about" class="footer-link">About Edunova</a></li>
+            <li><a href="#features" class="footer-link">Personalized Learning</a></li>
+            <li><a href="#features" class="footer-link">Study Resources</a></li>
+            <li><a href="#features" class="footer-link">Skill Development</a></li>
+            <li><a href="#features" class="footer-link">Academic Management</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 2: Ecosystem -->
+        <div class="footer-col">
+          <h4 class="footer-col-title">Ecosystem</h4>
+          <ul class="footer-links">
+            <li><a href="#pillars" class="footer-link">For Students</a></li>
+            <li><a href="#pillars" class="footer-link">For Colleges</a></li>
+            <li><a href="#pillars" class="footer-link">For Companies</a></li>
+            <li><a href="#how-it-works" class="footer-link">How It Works</a></li>
+            <li><a href="login.html" class="footer-link">Portal Sign In</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 3: Institutional -->
+        <div class="footer-col">
+          <h4 class="footer-col-title">Governance</h4>
+          <ul class="footer-links">
+            <li><a href="#about" class="footer-link">Accreditation Sync</a></li>
+            <li><a href="#about" class="footer-link">Curriculum Standards</a></li>
+            <li><a href="#about" class="footer-link">Faculty Network</a></li>
+            <li><a href="#about" class="footer-link">Placement Office Hub</a></li>
+            <li><a href="#about" class="footer-link">Security Architecture</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 4: Contact -->
+        <div class="footer-col footer-contact-col">
+          <h4 class="footer-col-title">Contact</h4>
+          <div class="footer-contact-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <span>partnerships@edunova.edu</span>
+          </div>
+          <div class="footer-contact-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>75 Technology Square, Suite 400<br>Cambridge, MA 02139</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Footer Bottom -->
+      <div class="footer-bottom">
+        <div>
+          &copy; 2026 Edunova Platform Inc. All rights reserved.
+        </div>
+        <div class="footer-legal-links">
+          <a href="#hero" class="footer-link">Privacy Policy</a>
+          <a href="#hero" class="footer-link">Terms of Service</a>
+          <a href="#hero" class="footer-link">Institutional Governance</a>
+        </div>
+        <a href="#hero" class="back-to-top">
+          <span>Back to top</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+        </a>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/main.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/landing.js"></script>
+</body>
+</html>
