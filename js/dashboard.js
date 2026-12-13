@@ -146,6 +146,19 @@ const STUDENT_DATA = {
       totalModules: Array.isArray(window.WEBDEV_COURSE_MODULES) ? window.WEBDEV_COURSE_MODULES.length : 10,
       nextLesson: '1. Introduction: What We Are Building & Final Result Preview',
       modules: Array.isArray(window.WEBDEV_COURSE_MODULES) ? window.WEBDEV_COURSE_MODULES : []
+    },
+    {
+      id: 'devops-zero-to-advanced',
+      code: 'DEV-101',
+      dept: 'DevOps Engineering',
+      format: '24 VIDEOS · 6 MODULES',
+      theme: 'theme-sand',
+      title: 'DEVOPS: ZERO TO ADVANCED – Complete Learning Series',
+      instructor: 'Edunova DevOps Faculty',
+      completedModules: 0,
+      totalModules: Array.isArray(window.DEVOPS_COURSE_MODULES) ? window.DEVOPS_COURSE_MODULES.length : 24,
+      nextLesson: '1. Introduction to DevOps, SDLC, CI/CD & DevSecOps Culture',
+      modules: Array.isArray(window.DEVOPS_COURSE_MODULES) ? window.DEVOPS_COURSE_MODULES : []
     }
   ],
   quizzes: [],
