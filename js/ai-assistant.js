@@ -14,6 +14,28 @@
   let activeContext = null; // { courseTitle, lessonTitle, moduleObj }
   let messages = loadHistory();
 
+  function getSavedApiKey() {
+    try {
+      return (localStorage.getItem(API_KEY_STORAGE) || sessionStorage.getItem(API_KEY_STORAGE) || '').trim();
+    } catch (e) {
+      return '';
+    }
+  }
+
+  function setSavedApiKey(val) {
+    try {
+      if (val) {
+        localStorage.setItem(API_KEY_STORAGE, val);
+        sessionStorage.setItem(API_KEY_STORAGE, val);
+      } else {
+        localStorage.removeItem(API_KEY_STORAGE);
+        sessionStorage.removeItem(API_KEY_STORAGE);
+      }
+    } catch (e) {
+      // Ignore storage errors
+    }
+  }
+
   function loadHistory() {
     try {
       const raw = sessionStorage.getItem(HISTORY_KEY);
@@ -81,17 +103,32 @@
 
   // Safe arithmetic evaluator without eval()
   function trySolveMath(query) {
-    const cleaned = query
-      .replace(/what is|calculate|solve|evaluate|=|\?/gi, '')
+    let normalized = query
+      .replace(/what is|calculate|compute|solve|evaluate|find|=|\?/gi, ' ')
       .replace(/(\d+(?:\.\d+)?)\s*%\s*of\s*(\d+(?:\.\d+)?)/gi, '($1/100)*$2')
-      .replace(/\s+/g, '');
+      .replace(/\b(?:square\s*root\s*of|sqrt)\s*\(?\s*(\d+(?:\.\d+)?)\s*\)?/gi, (_, n) => String(Math.sqrt(Number(n))))
+      .replace(/(\d+(?:\.\d+)?)\s*\bsquared\b/gi, '($1^2)')
+      .replace(/(\d+(?:\.\d+)?)\s*\bcubed\b/gi, '($1^3)')
+      .replace(/\bplus\b/gi, '+')
+      .replace(/\bminus\b/gi, '-')
+      .replace(/\b(?:times|multiplied\s+by|x)\b/gi, '*')
+      .replace(/\b(?:divided\s+by|over)\b/gi, '/')
+      .replace(/\b(?:mod|modulo)\b/gi, '%')
+      .replace(/\bto\s+the\s+power\s+of\b/gi, '^');
 
-    if (!/^[\d+\-*/().]+$/.test(cleaned) || !/\d/.test(cleaned) || !/[+\-*/]/.test(cleaned)) {
+    const cleaned = normalized.replace(/\s+/g, '');
+
+    if (!/^[\d+\-*/%^().]+$/.test(cleaned) || !/\d/.test(cleaned) || !/[+\-*/%^]/.test(cleaned)) {
+      // Also allow standalone sqrt that already evaluated to a single number if user asked sqrt
+      if (/sqrt|square\s*root/i.test(query) && /^\d+(?:\.\d+)?$/.test(cleaned)) {
+        const num = Number(cleaned);
+        return `**Result:** **${Number.isInteger(num) ? num : Number(num.toFixed(6))}**`;
+      }
       return null;
     }
 
     try {
-      const tokens = cleaned.match(/\d+(?:\.\d+)?|[+\-*/()]/g);
+      const tokens = cleaned.match(/\d+(?:\.\d+)?|[+\-*/%^()]/g);
       if (!tokens) return null;
       let pos = 0;
 
@@ -106,12 +143,24 @@
       }
 
       function parseTerm() {
-        let val = parseFactor();
-        while (tokens[pos] === '*' || tokens[pos] === '/') {
+        let val = parsePower();
+        while (tokens[pos] === '*' || tokens[pos] === '/' || tokens[pos] === '%') {
           const op = tokens[pos++];
-          const right = parseFactor();
-          if (op === '/' && right === 0) throw new Error('Division by zero');
-          val = op === '*' ? val * right : val / right;
+          const right = parsePower();
+          if ((op === '/' || op === '%') && right === 0) throw new Error('Division by zero');
+          if (op === '*') val = val * right;
+          else if (op === '/') val = val / right;
+          else val = val % right;
+        }
+        return val;
+      }
+
+      function parsePower() {
+        let val = parseFactor();
+        if (tokens[pos] === '^') {
+          pos++;
+          const exp = parsePower();
+          val = Math.pow(val, exp);
         }
         return val;
       }
@@ -274,7 +323,7 @@
       ].join('\n');
     }
 
-    if (/rag|embedding|vector|hallucinat|prompt|token|llm|transformer|ai|machine learning/i.test(q)) {
+    if (/rag|embedding|vector|hallucinat|prompt|token|llm|transformer|neural|deep learning|machine learning|\bai\b/i.test(q)) {
       return [
         '**Generative AI & LLM Concepts:**',
         '• **Tokens:** Models process text in sub-word chunks (~4 characters per token in English).',
@@ -284,7 +333,90 @@
       ].join('\n');
     }
 
+    if (/\bhtml\b|semantic|form|input|tag|dom|addeventlistener|queryselector|localstorage|sessionstorage/i.test(q)) {
+      return [
+        '**HTML & DOM Essentials:**',
+        '• Use semantic tags (`<header>`, `<main>`, `<section>`, `<article>`, `<button>`) for accessibility and SEO.',
+        '• **DOM Manipulation:**',
+        '```js\nconst btn = document.querySelector("#save-btn");\nbtn?.addEventListener("click", () => {\n  localStorage.setItem("theme", "dark");\n});\n```'
+      ].join('\n');
+    }
+
+    if (/\bjavascript\b|\bjs\b|array|map|filter|reduce|closure|hoisting|scope|event loop/i.test(q)) {
+      return [
+        '**JavaScript Core Patterns:**',
+        '• **Array transforms:** `const doubled = nums.map(n => n * 2);` / `const evens = nums.filter(n => n % 2 === 0);`',
+        '• **Immutability:** Prefer `const` by default, `let` when reassigning, and spread `{ ...obj }` for updates.',
+        '• **Closures:** An inner function retains access to its outer function’s variables even after the outer function returns.'
+      ].join('\n');
+    }
+
+    if (/algorithm|data structure|big o|time complexity|recursion|binary search|sorting|linked list|stack|queue|tree|graph/i.test(q)) {
+      return [
+        '**Data Structures & Algorithms Quick Reference:**',
+        '• **Time Complexities:** Hash Map lookup `O(1)`, Binary Search `O(log n)`, Merge/Quick Sort `O(n log n)`, Nested loops `O(n²)`.',
+        '• **Binary Search:** Requires a **sorted** array; halve the search range (`mid = Math.floor((lo + hi) / 2)`) each step.',
+        '• **Recursion:** Always define a clear **base case** first so it terminates without a stack overflow.'
+      ].join('\n');
+    }
+
+    if (/\boop\b|class|inheritance|encapsulation|polymorphism|abstraction|constructor/i.test(q)) {
+      return [
+        '**Object-Oriented Programming (OOP) Pillars:**',
+        '1. **Encapsulation:** Bundle data and methods together and hide internal state.',
+        '2. **Abstraction:** Expose a clean interface while hiding implementation details.',
+        '3. **Inheritance:** Reuse/extend behavior from a parent class (`extends` / `super`).',
+        '4. **Polymorphism:** Different classes respond to the same method name in their own way.'
+      ].join('\n');
+    }
+
+    if (/node|express|npm|package\.json|backend|server|rest/i.test(q)) {
+      return [
+        '**Node.js & Express API Pattern:**',
+        '```js\nimport express from "express";\nconst app = express();\napp.use(express.json());\napp.get("/api/health", (req, res) => res.json({ ok: true }));\napp.listen(3000);\n```',
+        '• Remember `express.json()` middleware so `req.body` is parsed on `POST`/`PUT` requests.'
+      ].join('\n');
+    }
+
     return null;
+  }
+
+  function buildCourseProgressReply() {
+    const courses = getStudentCourses();
+    if (!courses.length) {
+      return 'No enrolled courses were found on this page yet. Open the **Student Dashboard** to view your courses.';
+    }
+    const lines = ['**Your Course Progress:**'];
+    courses.forEach((c) => {
+      const pct = c.totalModules ? Math.round((c.completedModules / c.totalModules) * 100) : 0;
+      lines.push(`• **${c.code} — ${c.title}:** ${c.completedModules}/${c.totalModules} modules (**${pct}%**) | Next: *${c.nextLesson || 'All complete!'}*`);
+    });
+    return lines.join('\n');
+  }
+
+  function buildPracticeQuizReply(query) {
+    const match = findBestMatchingModule(query) || (activeContext && activeContext.moduleObj ? { courseTitle: activeContext.courseTitle, mod: activeContext.moduleObj } : null);
+    let mod = match ? match.mod : null;
+    if (!mod) {
+      const courses = getStudentCourses();
+      if (courses.length && Array.isArray(courses[0].modules) && courses[0].modules.length) {
+        const idx = Math.min(courses[0].completedModules || 0, courses[0].modules.length - 1);
+        mod = courses[0].modules[idx];
+      }
+    }
+    if (!mod || !Array.isArray(mod.questions) || !mod.questions.length) {
+      return 'Open any lesson or ask about a specific lesson (e.g., `"quiz me on lesson 1"`) and I will give you a practice question!';
+    }
+    const qObj = mod.questions[Math.floor(Math.random() * mod.questions.length)];
+    const letters = ['A', 'B', 'C', 'D'];
+    const opts = (qObj.options || []).map((opt, i) => `${letters[i] || i + 1}. ${opt}`).join('\n');
+    const ansLetter = letters[qObj.answer] || String(qObj.answer + 1);
+    return [
+      `**Practice Question (${mod.title}):**`,
+      qObj.q,
+      opts,
+      `**Answer:** ${ansLetter} (${qObj.options[qObj.answer]})`
+    ].join('\n');
   }
 
   function buildLocalTutorReply(userText) {
@@ -292,26 +424,64 @@
     const lower = q.toLowerCase();
 
     // 1. Greetings & conversational check-ins
-    if (/^(hi|hello|hey|yo|good morning|good afternoon|good evening|hola|namaste)\b[!.]*$/i.test(lower)) {
+    if (/^(hi|hello|hey|yo|sup|good morning|good afternoon|good evening|hola|namaste)\b/i.test(lower) || /^how are you\b/i.test(lower)) {
       const courses = getStudentCourses();
       const summary = courses.map(c => `**${c.code}** (${c.completedModules}/${c.totalModules} modules)`).join(' and ');
-      return `Hello! 👋 I'm ready to help you with ${summary || 'your studies'}. What problem, concept, or code issue are you working on right now?`;
+      return `Hello! 👋 I'm doing great and ready to help you with ${summary || 'your studies'}. Ask me a question, paste an error, or type \`help\` to see all commands!`;
     }
 
     if (/^(thanks|thank you|thx|ty)\b/i.test(lower)) {
       return "You're welcome! Let me know anytime you have another question or want to test your understanding.";
     }
 
-    if (/who are you|what can you do|help me$/i.test(lower)) {
-      return 'I am your **Edunova AI Study Assistant**. I can:\n• Explain any lesson from **Generative AI (AI-101)** or **Web Development (WEB-101)**\n• Debug JavaScript, HTML, CSS, Python, or API errors\n• Solve math/percentage calculations\n• Break down your assignments and college-assigned projects into steps!';
+    if (/^(help|commands|\?)$|who are you|what can you do|list commands|show commands/i.test(lower)) {
+      return [
+        'I am your **Edunova AI Study Assistant**. Here are commands & questions you can try:',
+        '• **Progress & Courses:** `"my courses"`, `"my progress"`, `"next lesson"`, `"explain lesson 3"`',
+        '• **Practice & Quizzes:** `"quiz me"`, `"quiz me on lesson 2"`, `"how do quizzes work?"`',
+        '• **Assignments & Projects:** `"help with my assignment"`, `"my project"`',
+        '• **Coding & Math:** `"explain html"`, `"fix CORS error"`, `"25% of 480"`, `"sqrt(144) + 2^5"`',
+        '• **Chat Controls:** `"clear"` (clears chat), `"close"` (closes drawer)',
+        '• **Live AI:** Click **Key** above to add a Gemini API key for open-ended LLM answers.'
+      ].join('\n');
     }
 
-    // 2. Math / arithmetic solver
+    // 2. Course progress / next lesson / syllabus commands
+    if (/\b(my courses|show courses|list courses|my progress|progress|status|stats)\b/i.test(lower)) {
+      return buildCourseProgressReply();
+    }
+
+    if (/\b(next lesson|what'?s next|what should i study|resume|continue learning)\b/i.test(lower)) {
+      const courses = getStudentCourses();
+      if (courses.length) {
+        const nextList = courses.map(c => `• **${c.code}:** ${c.nextLesson || 'All modules completed!'}`).join('\n');
+        return `**Your Next Lessons:**\n${nextList}\n\nAsk \`"explain lesson <number>"\` or click a lesson card on the dashboard to start watching.`;
+      }
+    }
+
+    if (/\b(quiz me|test me|practice question|give me a question)\b/i.test(lower)) {
+      return buildPracticeQuizReply(q);
+    }
+
+    // 3. Follow-up commands on active lesson
+    if (activeContext && activeContext.moduleObj && /\b(example|show code|code demo|simpler|simplify|summary|summarize|tldr)\b/i.test(lower)) {
+      const m = activeContext.moduleObj;
+      if (/example|code/i.test(lower) && m.practicalDemo) {
+        return `**Code Example — ${m.title}:**\n\`\`\`\n${m.practicalDemo}\n\`\`\``;
+      }
+      return [
+        `**Quick Summary — ${m.title}:**`,
+        ...(m.keyTakeaways || []).map(k => `• ${k}`),
+        m.assignment ? `**Try Next:** ${m.assignment}` : ''
+      ].filter(Boolean).join('\n');
+    }
+
+    // 4. Math / arithmetic solver
     const mathAnswer = trySolveMath(q);
     if (mathAnswer) return mathAnswer;
 
-    // 3. Assigned project help
-    if (/assigned project|my project|internship|milestone/i.test(lower)) {
+    // 5. Assigned project help
+    if (/assigned project|my project|projects|internship|milestone/i.test(lower)) {
       const projects = getAssignedProjects();
       if (projects.length) {
         const p = projects[0];
@@ -328,7 +498,7 @@
       return 'You do not have a college-assigned project yet. Once your college assigns a company project to you, it will appear in **Assigned Projects & Internships** and I can help you build it step by step!';
     }
 
-    // 4. Quiz rules
+    // 6. Quiz rules
     if (/quiz|70%|unlock|pass/i.test(lower)) {
       return [
         '**How Lesson Quizzes & Unlocks Work:**',
@@ -338,7 +508,7 @@
       ].join('\n');
     }
 
-    // 5. Course / lesson match
+    // 7. Course / lesson match
     const lessonMatch = findBestMatchingModule(q);
     if (lessonMatch) {
       const { courseTitle, mod } = lessonMatch;
@@ -363,23 +533,23 @@
       ].filter(Boolean).join('\n');
     }
 
-    // 6. Code / error / topic knowledge base
+    // 8. Code / error / topic knowledge base
     const diag = diagnoseCodeOrError(q);
     if (diag) return diag;
 
-    // 7. Universal direct problem-solving response for any other message
+    // 9. Universal direct problem-solving response for any other message
     const topicClean = q.replace(/^(what is|explain|how to|how do i|why does|tell me about)\s+/i, '').trim();
     return [
       `**Here is how to approach "${topicClean || q}":**`,
       '1. **Break it down:** Identify the inputs, the expected output, and the exact step where behavior differs.',
       '2. **Isolate & test:** Test the smallest possible example first (check Browser Console / Network tab for errors if it is web code).',
       '3. **Verify edge cases:** Check for `null`/`undefined` values, typos in IDs/routes, and async `await` handling.',
-      '\nIf you paste your exact code snippet, error message, or add a Gemini API key (click the **Key** icon above), I can give an even more specific line-by-line solution!'
+      '\nType `help` to see built-in commands, or add a Gemini API key (click **Key** above) for full open-ended AI answers!'
     ].join('\n');
   }
 
   async function callGeminiIfConfigured(userText) {
-    const apiKey = (sessionStorage.getItem(API_KEY_STORAGE) || '').trim();
+    const apiKey = getSavedApiKey();
     if (!apiKey) return null;
 
     const courses = getStudentCourses().map(c => `${c.code}: ${c.title} (Next: ${c.nextLesson})`).join('; ');
@@ -388,6 +558,18 @@
       : '';
     const systemInstruction = `You are the Edunova AI Study Assistant helping a student solve coding, math, assignment, and project problems clearly and concisely. Student courses: ${courses}. ${lessonInfo}`;
 
+    const recentContents = messages
+      .slice(-10)
+      .filter(m => m && m.text)
+      .map(m => ({
+        role: m.role === 'user' ? 'user' : 'model',
+        parts: [{ text: m.text }]
+      }));
+
+    if (!recentContents.length || recentContents[recentContents.length - 1].role !== 'user') {
+      recentContents.push({ role: 'user', parts: [{ text: userText }] });
+    }
+
     const res = await fetch(
       `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`,
       {
@@ -395,7 +577,7 @@
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           systemInstruction: { parts: [{ text: systemInstruction }] },
-          contents: [{ role: 'user', parts: [{ text: userText }] }]
+          contents: recentContents
         })
       }
     );
@@ -419,16 +601,38 @@
     listEl.scrollTop = listEl.scrollHeight;
   }
 
+  function clearChatHistory(note) {
+    messages = [
+      {
+        role: 'assistant',
+        text: note || 'Chat cleared! Ask me any question — coding, math, debugging, assignments, or projects.'
+      }
+    ];
+    saveHistory();
+    renderMessages();
+  }
+
   async function sendUserMessage(text) {
     const trimmed = String(text || '').trim();
     if (!trimmed) return;
 
+    const inputEl = document.getElementById('ai-chat-input');
+    if (inputEl) inputEl.value = '';
+
+    // Handle immediate UI/chat control commands
+    if (/^(clear|clear chat|reset|new chat|start over)$/i.test(trimmed)) {
+      clearChatHistory();
+      return;
+    }
+
+    if (/^(close|exit|hide|minimize)$/i.test(trimmed)) {
+      setOpenState(false);
+      return;
+    }
+
     messages.push({ role: 'user', text: trimmed });
     saveHistory();
     renderMessages();
-
-    const inputEl = document.getElementById('ai-chat-input');
-    if (inputEl) inputEl.value = '';
 
     const listEl = document.getElementById('ai-messages-list');
     let typingEl = null;
@@ -441,16 +645,17 @@
     }
 
     let reply = null;
+    let apiErrorNote = '';
     try {
       reply = await callGeminiIfConfigured(trimmed);
     } catch (err) {
-      // Fall back to local tutor engine if API key is invalid or offline
       reply = null;
+      apiErrorNote = `*(Live Gemini unavailable: ${err && err.message ? err.message : 'network/key error'} — using built-in tutor)*\n\n`;
     }
 
     if (!reply) {
-      await new Promise(r => setTimeout(r, 180));
-      reply = buildLocalTutorReply(trimmed);
+      await new Promise(r => setTimeout(r, 150));
+      reply = apiErrorNote + buildLocalTutorReply(trimmed);
     }
 
     if (typingEl) typingEl.remove();
@@ -476,7 +681,7 @@
     if (mounted) return;
     mounted = true;
 
-    const savedKey = sessionStorage.getItem(API_KEY_STORAGE) || '';
+    const savedKey = getSavedApiKey();
 
     const wrapper = document.createElement('div');
     wrapper.id = 'edunova-ai-root';
@@ -543,10 +748,10 @@
       e.preventDefault();
       const val = document.getElementById('ai-gemini-key-input').value.trim();
       if (val) {
-        sessionStorage.setItem(API_KEY_STORAGE, val);
-        messages.push({ role: 'assistant', text: 'Gemini API key saved for this session! Your questions will now use live Gemini responses.' });
+        setSavedApiKey(val);
+        messages.push({ role: 'assistant', text: 'Gemini API key saved! Your questions will now use live Gemini responses.' });
       } else {
-        sessionStorage.removeItem(API_KEY_STORAGE);
+        setSavedApiKey('');
         messages.push({ role: 'assistant', text: 'Gemini API key cleared. Using built-in Edunova AI Tutor.' });
       }
       saveHistory();
@@ -556,14 +761,7 @@
     });
 
     document.getElementById('ai-clear-chat').addEventListener('click', () => {
-      messages = [
-        {
-          role: 'assistant',
-          text: 'Chat cleared! Ask me any question — coding, math, debugging, assignments, or projects.'
-        }
-      ];
-      saveHistory();
-      renderMessages();
+      clearChatHistory();
     });
 
     wrapper.querySelectorAll('[data-ai-prompt]').forEach((chip) => {
